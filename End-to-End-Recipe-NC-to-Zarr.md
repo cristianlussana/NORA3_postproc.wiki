@@ -4,7 +4,8 @@
 **Output:** `/lustre/storeB/project/metkl/klinogrid/archive/nora3/{6hourly,daily,zarr}`  
 **Scratch:** `/lustre/storeB/project/metkl/klinogrid/tmp` (never `/tmp`)
 
-Every stage runs as SGE array jobs; each job writes its own log, and checks follow every stage.
+Every stage runs as SGE array jobs (1 task = 1 month for processing, 1 year for checks, or 1/10 of a decade store for Zarr `load`); each job writes its own log, and checks follow every stage.
+```[cite: 2, 3]
 
 ---
 
