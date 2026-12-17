@@ -6,6 +6,8 @@
 
 Every stage runs as SGE array jobs (1 task = 1 month for processing, 1 year for checks, or 1/10 of a decade store for Zarr `load`); each job writes its own log, and checks follow every stage.
 
+**What is a task?** In Stages 1 and 2, one SGE array task processes **one month**, numbered from `1961-01` (`t = 1`): `t = (YYYY - 1961) * 12 + MM` (so `2020-01` is `(2020 - 1961) * 12 + 1 = 709`, and `2026-10` is `790`). For the check scripts (`submit_check.sh`, `submit_daily_stats.sh`), one task processes **one year**. In Stage 3 (Zarr), each store is split into 10 `load` array tasks (`--parts i/10`).
+
 ## 0. Setup (once)
 
 Gets the code and both Python environments. Module Python (3.10) runs stages 1 and 2. The Zarr stage needs Zarr 3 (Python ≥ 3.12), so it uses a dedicated `uv` venv (`anemoi-datasets 0.5.52`, `zarr 3.4.2`).
