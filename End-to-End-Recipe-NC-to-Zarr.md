@@ -5,19 +5,16 @@
 **Scratch:** `/lustre/storeB/project/metkl/klinogrid/tmp` (never `/tmp`)
 
 Every stage runs as SGE array jobs (1 task = 1 month for processing, 1 year for checks, or 1/10 of a decade store for Zarr `load`); each job writes its own log, and checks follow every stage.
-```[cite: 2, 3]
-
----
 
 ## 0. Setup (once)
 
 Gets the code and both Python environments. Module Python (3.10) runs stages 1 and 2. The Zarr stage needs Zarr 3 (Python ≥ 3.12), so it uses a dedicated `uv` venv (`anemoi-datasets 0.5.52`, `zarr 3.4.2`).
 
 ```bash
-git clone https://github.com/cristianlussana/NORA3_postproc ~/projects/NORA3_postproc
+git clone [https://github.com/cristianlussana/NORA3_postproc](https://github.com/cristianlussana/NORA3_postproc) ~/projects/NORA3_postproc
 cd ~/projects/NORA3_postproc
 cp env/profile_rhel8_python.sh ~/etc/            # Python 3.10 module (6-hourly, daily)
-command -v uv || curl -LsSf https://astral.sh/uv/install.sh | sh
+command -v uv || curl -LsSf [https://astral.sh/uv/install.sh](https://astral.sh/uv/install.sh) | sh
 env/setup_anemoi_venv.sh                         # ~/venvs/anemoi (Zarr steps)
 cp env/profile_anemoi.sh ~/etc/
 ```
@@ -78,4 +75,6 @@ python3 scripts/make_zarr.py wg 0606                    # stream config for Weat
 ```
 
 **Result:** `\$Z/daily/<def>/nora3-3km-daily-<def>-<Y0>-<Y0+9>-v1.zarr` (52 variables, 4.1 TiB, 7,563 files).
+````[cite: 3, 4]
+
 
