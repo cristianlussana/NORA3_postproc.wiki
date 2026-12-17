@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.nc
+*.nc.tmp*
+*.patch
+*.swp
+.*.swp
+.pytest_cache/

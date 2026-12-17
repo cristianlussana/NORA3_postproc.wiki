@@ -2,7 +2,8 @@
 
 Personal quick-reference wiki for reproducing, updating, and checking the **NORA3 → 6-hourly → daily NetCDF → daily Zarr** pipeline on PPI (MET Norway).
 
-* **Repo:** `github.com/cristianlussana/NORA3_postproc` (commit `5f40521` or later)
+* **GitHub Repo:** `https://github.com/cristianlussana/NORA3_postproc` (commit `5f40521` or later)
+* **Local Repo on PPI:** `/home/klinogrid/projects/NORA3_postproc` (`~/projects/NORA3_postproc`) — holds `domain.json`, `scripts/`, `env/`, and `tests/`
 * **PPI Login:** `ssh r8bk2` (`klinogrid@ppi-r8login-b2.int.met.no`)
 * **Golden Rules:**
   * Always use `python3` (no `python` on PPI).
@@ -20,7 +21,7 @@ Personal quick-reference wiki for reproducing, updating, and checking the **NORA
 
 ## Grid & Day Definitions
 
-* **Grid:** 3 km NORA3 cropped to MET Nordic + 200 km (`1086 × 886 = 962,196` points). Defined in `domain.json`.
+* **Grid:** 3 km NORA3 cropped to MET Nordic + 200 km (`1086 × 886 = 962,196` points). Defined in `~/projects/NORA3_postproc/domain.json`.
 * **Day definitions:** Each date is stamped `00 UTC` of the label day:
   * `0606`: D−1 06 → D 06 UTC (labelled by end date, as in seNorge; starts 1961-01-02)
   * `1818`: D−1 18 → D 18 UTC (labelled by end date, as in seNorge; starts 1961-01-02)
@@ -35,3 +36,5 @@ Personal quick-reference wiki for reproducing, updating, and checking the **NORA
 * [[PPI Environment & SGE|PPI-Environment-and-SGE]] — Python envs, `uv`, SGE headers, memory rules
 * [[Troubleshooting & Logs|Troubleshooting-and-Logs]] — Fixing failed jobs and Zarr chains
 * [[WeatherGenerator & Open Items|WeatherGenerator-and-Open-Items]] — Downstream links and commit history
+````[cite: 1, 2, 3, 4]
+
